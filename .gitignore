@@ -1,2 +1,27 @@
 # Личные вложения и банковские выписки, приложенные к чату
 /.codex-attachments/
+
+# Данные клиентов в любой папке проекта
+данные/
+Данные/
+
+# Ключи, сертификаты и конфигурация с секретами
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+id_ecdsa
+*credentials*.json
+
+*key*.json
+*secret*.json
+service-account*.json
+id_rsa.*
+id_ed25519.*
+id_ecdsa.*
