@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const html = read('index.html');
+const script = read('script.js');
+const css = read('style.css');
+assert.match(html, /href=["']style\.css["']/);
+assert.match(html, /src=["']script\.js["']/);
+assert.ok(!/<(?:script|link)\b[^>]*(?:src|href)=["']https?:/i.test(html), 'Внешние ресурсы не нужны');
+assert.ok(!/\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(/.test(script), 'Календарь не отправляет сетевые запросы');
+assert.ok(css.length > 0);
+console.log('Локальные файлы и отсутствие сетевых зависимостей: успешно');
